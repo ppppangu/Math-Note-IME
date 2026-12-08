@@ -34,7 +34,7 @@
 <details>
 <summary>规则语法与解析方案</summary>
 
-当前 Obsidian 插件把公式切换写在代码里。参考项目 Smart IME 也使用固定的字符判断；它能解析逗号分隔的语法范围，并做前缀匹配。两个项目都没有可直接移植的通用自定义规则解析器。[本插件实现](https://github.com/ppppangu/imswitch_mathblock_obsidian/blob/3c68102f56b7ad08d17e70d1c0a84fd5e6a75cb1/main.js) · [Smart IME 实现](https://github.com/OrangeX4/vscode-smart-ime/blob/a15a670983b06b128d6cdf835006d0cd605aec7f/src/extension.ts#L51-L71)
+当前 Obsidian 插件把公式切换写在代码里。参考项目 Smart IME 也使用固定的字符判断；它能解析逗号分隔的语法范围，并做前缀匹配。两个项目都没有可直接移植的通用自定义规则解析器。[本插件实现](https://github.com/ppppangu/Math-Note-IME/blob/3c68102f56b7ad08d17e70d1c0a84fd5e6a75cb1/main.js) · [Smart IME 实现](https://github.com/OrangeX4/vscode-smart-ime/blob/a15a670983b06b128d6cdf835006d0cd605aec7f/src/extension.ts#L51-L71)
 
 建议表单与高级「编辑规则文本」共用同一份 JSON。每条规则用 `on` 指定事件、`when` 写条件、`then` 列出按顺序执行的动作。JSON 文本由 `JSON.parse` 读取；条件沿用 JsonLogic 语法，由现成的 `json-logic-js` 判断。事件、输入上下文和可执行动作由本插件提供，组和开关另存于规则树。[JsonLogic 语法](https://jsonlogic.com/operations.html) · [JavaScript 实现](https://github.com/jwadhams/json-logic-js)
 
@@ -65,6 +65,6 @@
 - 用 `mk` 选“门口”、用 `dm` 选“代码”，或继续输入更长的简拼，均由输入法正常处理。粘贴 `mk` 后另按回车、撤销、普通换行或提交来源无法确认时均不触发这两条规则。关闭任一规则后，回车提交对应字母时保留原文。苹果全拼优先真机验收，再验微信输入法。
 - 保留 Smart IME 的字符检测间隔（默认 2000 毫秒）、纯英文文件暂停（可选，勾选后的预设阈值为 100 字符）、`DISABLE_SMART_IME` 文件标记、Vim Normal 暂停及提示设置。暂停条件优先于整棵树。
 
-[Smart IME 功能对照（归档）](https://github.com/ppppangu/imswitch_mathblock_obsidian/blob/8fec0c139fbabd7d8b8fe87cb416206a19b30c61/docs/adaptive-ime-requirements.md)
+[Smart IME 功能对照（归档）](https://github.com/ppppangu/Math-Note-IME/blob/8fec0c139fbabd7d8b8fe87cb416206a19b30c61/docs/adaptive-ime-requirements.md)
 
 </details>

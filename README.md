@@ -24,7 +24,7 @@ Requires **macOS** and **Obsidian 1.15.1+**.
    ```
    Save the printed path (usually `/opt/homebrew/bin/macism` on Apple Silicon). See the [macism installation guide](https://github.com/laishulu/macism#install) for other methods.
 2. **Install the plugin**:
-   Install **Math Note IME** from **Settings → Community plugins** once listed, or download `main.js`, `manifest.json`, and `styles.css` from the [Latest release](https://github.com/ppppangu/imswitch_mathblock_obsidian/releases/latest) into `<vault>/.obsidian/plugins/math-note-ime/`, restart Obsidian, and enable the plugin.
+   Install **Math Note IME** from **Settings → Community plugins** once listed, or download `main.js`, `manifest.json`, and `styles.css` from the [Latest release](https://github.com/ppppangu/Math-Note-IME/releases/latest) into `<vault>/.obsidian/plugins/math-note-ime/`, restart Obsidian, and enable the plugin.
 3. **Check input source IDs**:
    Open plugin settings, paste the `macism` path into **输入法切换工具路径**, and check your input source IDs:
    - **正文输入法** (Apple Simplified Pinyin): `com.apple.inputmethod.SCIM.ITABC`

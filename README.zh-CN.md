@@ -24,7 +24,7 @@
    ```
    记下输出的路径（M 芯片 Mac 通常是 `/opt/homebrew/bin/macism`），其他安装方式见 [macism 安装说明](https://github.com/laishulu/macism#install)。
 2. **安装插件**：
-   上架后可在「设置 → 第三方插件」搜索安装 **Math Note IME**；目前可从 [最新发布版](https://github.com/ppppangu/imswitch_mathblock_obsidian/releases/latest) 下载 `main.js`、`manifest.json`、`styles.css`，放进 `<笔记库>/.obsidian/plugins/math-note-ime/`，重启 Obsidian 后启用。
+   上架后可在「设置 → 第三方插件」搜索安装 **Math Note IME**；目前可从 [最新发布版](https://github.com/ppppangu/Math-Note-IME/releases/latest) 下载 `main.js`、`manifest.json`、`styles.css`，放进 `<笔记库>/.obsidian/plugins/math-note-ime/`，重启 Obsidian 后启用。
 3. **核对输入法 ID**：
    打开插件设置，把第 1 步得到的路径填进「输入法切换工具路径」，再核对输入法 ID：
    - **正文输入法**（苹果简体拼音）：`com.apple.inputmethod.SCIM.ITABC`
