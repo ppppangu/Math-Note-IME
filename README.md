@@ -67,3 +67,9 @@ Issues and Pull Requests are welcome to help improve this plugin.
 ## License
 
 MIT License
+
+## Project origin
+
+The independent edition under development in this fork is named **Math Note IME**.
+
+This project is adapted from **IMSwitch in Math Block**, maintained by cailurus and credited to XXM in the original manifest. The original MIT copyright and license are retained. [Upstream repository](https://github.com/cailurus/imswitch_mathblock_obsidian) · [Upstream license](https://github.com/cailurus/imswitch_mathblock_obsidian/blob/main/LICENSE)
