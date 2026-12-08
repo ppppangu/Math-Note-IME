@@ -1,43 +1,71 @@
 # Math Note IME
 
-Write formulas in Chinese notes with Apple Pinyin on macOS. Type `mk` or `dm` and press Enter to start an inline or display formula. The plugin switches to English inside the formula and restores your configured input source when you return to prose.
+Enter math formulas from Apple Pinyin and switch Chinese/English input sources automatically in Obsidian on macOS.
 
-[简体中文](README.zh-CN.md)
+[简体中文](README.zh-CN.md) · [Rules Reference (中文)](docs/rules.md)
 
-## Installation
+![Math Note IME Demo](ime_switch_demo.gif)
 
-1. On macOS with Obsidian 1.15.1 or later, install macism. Run `command -v macism` in Terminal and keep the path it prints. [macism installation guide](https://github.com/laishulu/macism#install)
-2. Download `main.js`, `manifest.json`, and `styles.css` from the same release. Create `.obsidian/plugins/math-note-ime/` inside your vault and place all three files directly in that folder. [Latest release](https://github.com/ppppangu/imswitch_mathblock_obsidian/releases/latest)
-3. Reload Obsidian. Open **Settings → Community plugins**, turn on community plugins if prompted, and enable **Math Note IME**.
-4. In the plugin settings, paste the macism path into **输入法切换工具路径**. For Apple Simplified Pinyin and ABC, set **正文输入法** to `com.apple.inputmethod.SCIM.ITABC` and **英文输入法** to `com.apple.keylayout.ABC`. To find another input source’s ID, select it in macOS and run `macism` in Terminal.
+## Features
 
-## Usage
+- **Start formulas directly from Pinyin**: Type `mk` or `dm` and press Enter to insert inline (`$...$`) or display (`$$...$$`) math and switch to English. Choosing Chinese words like “门口” or “代码” still works as usual.
+- **Automatic Chinese/English switching**: Switches automatically when entering or leaving math or comments, after a space following Chinese (→ English), or after a double space following English (→ Chinese, removing the extra space).
+- **11 built-in rules, fully customizable**: Ready to use out of the box. Limit rule groups to specific folders, notes, or tags, add your own rules, and test them directly in settings. See [Rules Reference](docs/rules.md) for details.
+- **Plays nicely with LaTeX Suite**: When LaTeX Suite is enabled, its snippets and placeholders take priority without double-expanding. Without it, pressing `Tab` inside math jumps past closing brackets or exits the formula.
 
-| Try this in a note | Result |
-| --- | --- |
-| With Apple Pinyin, type `mk`, press Enter to commit the letters, then type `x`. | The note contains `$x$`. |
-| On an empty line, type `dm` with Pinyin, press Enter, then type `x`. | The note contains three lines with `$$`, `x`, and `$$`. |
-| Type `dm` and choose the Pinyin candidate “代码”. | The note contains “代码”. |
-| Type a space after “设”, then type `x` followed by two spaces. | The first space switches to English. The double space leaves one space after `x` and switches back to Chinese. |
+## Quick Start
 
-With English input active, `mk` and `dm` expand on the second letter. A display-math trigger must start at a word boundary with only whitespace to its right. Inside math, Tab can move past a closing bracket or out of the formula. LaTeX Suite snippets and placeholders take priority when that plugin is enabled.
+Requires **macOS** and **Obsidian 1.15.1+**.
 
-All 11 preset rules are enabled on first install. Under **规则** in settings, you can change a trigger, toggle individual rules or groups, and limit them to folders, notes, or tags.
+1. **Install `macism`**:
+   ```bash
+   brew tap laishulu/homebrew && brew install macism
+   command -v macism
+   ```
+   Save the printed path (usually `/opt/homebrew/bin/macism` on Apple Silicon). See the [macism installation guide](https://github.com/laishulu/macism#install) for other methods.
+2. **Install the plugin**:
+   Install **Math Note IME** from **Settings → Community plugins** once listed, or download `main.js`, `manifest.json`, and `styles.css` from the [Latest release](https://github.com/ppppangu/imswitch_mathblock_obsidian/releases/latest) into `<vault>/.obsidian/plugins/math-note-ime/`, restart Obsidian, and enable the plugin.
+3. **Check input source IDs**:
+   Open plugin settings, paste the `macism` path into **输入法切换工具路径**, and check your input source IDs:
+   - **正文输入法** (Apple Simplified Pinyin): `com.apple.inputmethod.SCIM.ITABC`
+   - **英文输入法** (ABC): `com.apple.keylayout.ABC`
 
-## How input switching works
+   To check another input source ID, switch to it in macOS and run `macism` in Terminal.
 
-The plugin runs your configured macism executable with Obsidian’s permissions. It uses Node.js `execFile` with the shell disabled. A call with no arguments reads the current input source. To switch sources, the plugin passes only the target input source ID. It processes note text locally.
+## How It Works & Privacy
 
-## Migrating from IMSwitch in Math Block
+- **100% local**: Processes note text and rules on your Mac with no network requests or telemetry.
+- **Direct execution without a shell**: Runs your configured `macism` binary with Obsidian’s permissions via Node.js `execFile` with the **shell disabled**.
+- **Minimal arguments**: Passes no arguments to read the current input source, and only the target input source ID to switch.
 
-Disable **IMSwitch in Math Block** first. To reuse its settings, back up `.obsidian/plugins/imswitch-mathblock/data.json` and copy it to `.obsidian/plugins/math-note-ime/data.json` before enabling Math Note IME.
+## Migration & Development
 
-## Development
+<details>
+<summary>Migrating from IMSwitch in Math Block</summary>
 
-With Node.js 22, run `npm ci`, `npm test`, and `npm run build`. To build a ZIP for manual installation, run `npm run package`. The archive is written to `dist/`. [Acceptance notes (Chinese)](docs/adaptive-ime-acceptance.md)
+1. Disable **IMSwitch in Math Block** first.
+2. Back up `.obsidian/plugins/imswitch-mathblock/data.json` and copy it to `.obsidian/plugins/math-note-ime/data.json` before enabling **Math Note IME**.
 
-## Credits
+</details>
 
-ppppangu maintains Math Note IME. It is adapted from **IMSwitch in Math Block** by cailurus, credited as XXM in the original manifest. The original MIT copyright and license are included. [Upstream project and attribution](docs/community-marketplace.md#原作者授权) · [MIT license](LICENSE)
+<details>
+<summary>Development & Building</summary>
 
-The mixed-language rules draw on Smart IME. The English formula shortcuts and Tab behavior draw on LaTeX Suite. [Smart IME](https://github.com/OrangeX4/vscode-smart-ime) · [LaTeX Suite](https://github.com/artisticat1/obsidian-latex-suite)
+Requires **Node.js 22**:
+
+```bash
+npm ci
+npm test
+npm run build      # updates main.js
+npm run package    # builds manual-install ZIP in dist/
+```
+
+See [acceptance notes](docs/dev/adaptive-ime-acceptance.md) and [release checklist](docs/dev/release.md) for maintainer records.
+
+</details>
+
+## Credits & License
+
+Maintained by **ppppangu**. Adapted from **IMSwitch in Math Block** ([cailurus/imswitch_mathblock_obsidian](https://github.com/cailurus/imswitch_mathblock_obsidian), MIT, originally credited to XXM) with Pinyin formula triggers, mixed Chinese–English switching, and customizable rules. Mixed-language rules draw on [Smart IME](https://github.com/OrangeX4/vscode-smart-ime); English formula shortcuts and `Tab` navigation draw on [LaTeX Suite](https://github.com/artisticat1/obsidian-latex-suite).
+
+Licensed under the [MIT License](LICENSE).

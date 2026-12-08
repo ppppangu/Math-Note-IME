@@ -55,6 +55,6 @@ $$
 - 双空格规则要求空格前是 Latin-1 字符。纯英文文件也按 Latin-1 判定，计数不含换行。暂停提示可关闭，同一原因只提示一次。
 - 用自动化测试检查规则顺序、升级和重复事件。将规则解析库打进 `main.js`，独立版使用 `math-note-ime`，CodeMirror 使用宿主提供的版本。真机验收记录版本、编辑模式、实际文字、光标和输入法。
 
-[已确认的需求与规则示例](./adaptive-ime-requirements.md) · [插件入口](../main.js)
+[已确认的需求与规则示例](./adaptive-ime-requirements.md) · [插件入口](../../main.js)
 
 </details>
