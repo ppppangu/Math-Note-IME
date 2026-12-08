@@ -72,7 +72,7 @@ npm run test:mac -- /path/to/obsidian-latex-suite.zip
 
 本项目沿用 [MIT 许可证](LICENSE)。
 
-## 项目来源
+## Project origin
 
 中英混排规则的设计参考了 OrangeX4 的 Smart IME，英文公式片段及 Tab 行为参考了 artisticat1 的 LaTeX Suite。[Smart IME](https://github.com/OrangeX4/vscode-smart-ime) · [LaTeX Suite](https://github.com/artisticat1/obsidian-latex-suite)
 
