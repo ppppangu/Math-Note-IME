@@ -1,11 +1,11 @@
-  {
-    "id": "imswitch-mathblock",
-    "name": "IMSwitch in Math Block",
-    "version": "1.0.6",
-    "minAppVersion": "0.15.0",
-    "description": "Automatically switch input method in math block",
-    "author": "XXM",
-    "authorUrl": "https://xxm.plus",
-    "isDesktopOnly": true,
-    "settings": true
-  }
+{
+  "id": "imswitch-mathblock",
+  "name": "IMSwitch in Math Block",
+  "version": "1.1.3",
+  "minAppVersion": "0.15.0",
+  "description": "按拼音回车提交、光标区域和中英混排规则切换输入法。",
+  "author": "XXM",
+  "authorUrl": "https://xxm.plus",
+  "isDesktopOnly": true,
+  "settings": true
+}

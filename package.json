@@ -1,0 +1,22 @@
+{
+  "name": "imswitch-mathblock",
+  "version": "1.1.3",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.js",
+    "package": "npm run build && node scripts/package.mjs",
+    "test:mac": "node test/mac/acceptance.mjs",
+    "test:editor": "node test/mac/acceptance.mjs --background"
+  },
+  "dependencies": {
+    "json-logic-js": "2.0.5"
+  },
+  "devDependencies": {
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/state": "6.7.6",
+    "@lezer/common": "1.5.7",
+    "esbuild": "0.28.2"
+  }
+}

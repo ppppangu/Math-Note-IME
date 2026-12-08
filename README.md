@@ -1,69 +1,69 @@
-# Auto IME Switch for Math Block in Obsidian
+# IMSwitch in Math Block for Obsidian
 
-This Obsidian plugin automatically switches input methods when writing mathematical formulas to improve writing efficiency. When the cursor enters a math formula area (between $ symbols), it automatically switches to English input; when the cursor leaves the formula area, it switches back to the previous input method.
+在 Markdown 正文用中文拼音打 `mk`，按一次回车，接着打 `x`，得到 `$x$`。选“门口”会保留汉字。中文 `dm` 块公式默认关闭。英文直接输入沿用 LaTeX Suite 的片段行为，`mk` 和 `dm` 默认开启，打完第二个字母就展开。
 
-![demo_gif](./ime_switch_demo.gif)
+## 安装与试用
 
-## Features
+1. 将试用 ZIP 解压到仓库的 `.obsidian/plugins/`。安装路径应为 `.obsidian/plugins/imswitch-mathblock/main.js`。从 1.0.6 升级时覆盖插件文件，保留自己的 `data.json`。
+2. 打开或重启 Obsidian，在「设置 → 第三方插件」启用 **IMSwitch in Math Block**。Mac 上需安装 macism。「输入法切换工具路径」填其可执行文件的路径，可用 `command -v macism` 查询。[macism](https://github.com/laishulu/macism)
+3. 苹果简体拼音用户可把「正文输入法」设为 `com.apple.inputmethod.SCIM.ITABC`，英文使用 `com.apple.keylayout.ABC`。选中输入源后在终端运行 `macism` 可查看实际 ID。
 
-- Automatic detection of math formula areas (between $ symbols)
-- Automatically switches to English input when entering formula areas
-- Automatically returns to the previous input method when leaving formula areas
-- Customizable input method switching commands
+| 操作 | 笔记原文 |
+| --- | --- |
+| 苹果简体拼音下按 `m k Enter x` | `$x$` |
+| 在「规则 → 公式快捷输入」开启「中文块公式」，在空段落按 `d m Enter x` | 三行依次为 `$$`、`x`、`$$` |
+| 用 `mk` 选“门口”，或用 `dm` 选“代码”“对面” | 选中的中文 |
+| 粘贴 `mk`，再独立按回车 | `mk` 后正常换行 |
 
-## Installation
+英文输入无需回车。按 `m k x` 后原文是 `${}x{}$`，两侧的空花括号来自 LaTeX Suite 的模板。按 Tab 到公式外。空段落按 `d m x` 得到相同的三行块公式，Tab 到下一行。两款插件同开时优先沿用 LaTeX Suite 已展开的模板和光标。[LaTeX Suite 1.14.6 的默认片段](https://github.com/artisticat1/obsidian-latex-suite/blob/1.14.6/src/default_snippets.js)
 
-1. Open Obsidian Settings
-2. Go to "Third-party plugins" and disable "Safe mode"
-3. Click "Browse" and search for "Auto Switch Input"
-4. Click Install
-5. Enable the plugin
+新安装的三个组适用于全库 Markdown 笔记，包括长英文笔记。要缩小范围，点「公式快捷输入」组的铅笔，在「适用范围」填写文件夹、笔记或标签。中文回车和英文直输各有独立的开关和触发词。LaTeX Suite 自己配置的片段由它的设置管理。
 
-## Configuration
+公式中的 Tab 优先执行 LaTeX Suite 已配置的片段、占位符和矩阵快捷键。例如在公式中键入 `par` 后按 Tab，默认片段会展开分式并选中 `y`，再按 Tab 会选中 `x`，Shift+Tab 可以返回。单独启用本插件也能用 Tab 跳过右括号和公式边界。块公式下方已有正文时，光标进入下一行。普通正文保留 Obsidian 的 Tab 缩进行为。[LaTeX Suite 默认键位](https://github.com/artisticat1/obsidian-latex-suite/blob/1.14.6/src/latex_suite.ts)
 
-The plugin provides three configurable commands:
+块公式要求触发词位于词边界，右侧只剩空白。段落或任务行已有内容时保留前文，在下一行开始块公式。展开是一次独立编辑，立即撤销会还原触发词。输入法提交识别依赖编辑器收到的回车、组词结果和实际写入位置，证据不足时保留原文。
 
-1. English input method
-   - Default value: `com.apple.keylayout.ABC`
-2. Previous input method (usually an IME for non English writer, like CJK)
-   - Default value: `com.tencent.inputmethod.wetype.pinyin`
-3. Path to the IME switch command:
-   - Default value: `/opt/homebrew/bin/macism`
+## 设置
 
-You can modify these commands in the plugin settings according to your system and input method preferences.
+| 原设置 | 初始值 |
+| --- | --- |
+| 英文输入法 | `com.apple.keylayout.ABC` |
+| 正文输入法 | `com.tencent.inputmethod.wetype.pinyin` |
+| 输入法切换工具路径 | `/opt/homebrew/bin/macism` |
 
-## System Requirements
+「规则」中有公式快捷输入、按光标位置切换和中英混排三组预设。箭头控制展开，开关控制启停。关闭父级后，各子项的勾选和顺序会保存在当前库中。
 
-- macOS: Requires [macism](https://github.com/laishulu/macism) to be installed
-- Other systems: Requires appropriate command-line tools for switching input methods
+点「＋ 自定义规则」可配置事件、条件和动作。例如保留预填的“回车提交 `blk` → 插入块公式并切英文”，新建「数学课」组，在适用范围的文件夹中填 `课程/数学/`。范围也支持笔记、标签和排除项。先判断暂停条件，再从「我的规则」开始按树的顺序取第一个匹配项。「试规则」可输入示例笔记和手势，查看胜出的规则及预计动作。
 
-## Important Notes
+表单和「编辑规则文本」使用相同的 `on / when / then` 数据。条件支持嵌套的 `and / or / !`、字段比较和语法范围前缀。动作支持行内或块公式、收起双空格、插入自定义文字并定位光标、保持或切换输入源。输入错误会在保存前标出字段。完整提交示例见[已确认的需求](docs/adaptive-ime-requirements.md)。
 
-1. Default configuration is for macOS
-2. For other operating systems, modify the commands in settings accordingly
-3. Ensure input method switching tools are properly installed and configured
+「更多选项」提供逗号分隔的语法范围前缀、字符检测间隔、文件与 Vim 暂停条件及提示。默认字符检测间隔为 2000 毫秒。「纯英文笔记超过阈值时暂停」默认关闭。打开后，全文均为 Latin-1 且超过 100 个字符时暂停，计数跳过换行。阈值 `-1` 也可关闭检测。笔记含 `DISABLE_SMART_IME`、Vim 处于普通模式时也会暂停。命令面板提供「切换中英文」和「查看光标处区域」。
 
-## Troubleshooting
+### 试中英文空格
 
-Q: Why isn't the plugin switching input methods correctly?  
-A: Please ensure:
+在正文先用拼音选出“设”，再手打一个半角空格，接着输入 `x`。此时应是 ABC。开启「中英混排 → 英文后双空格」后，连打两个半角空格，应得到 `设 x ` 并回到中文。这个手势要求两个空格连续输入、空格前是 Latin-1 字符、当前行左侧已有汉字。纯英文行保留两格。可在「更多选项」开启状态栏的中／英提示。
 
-1. macism other input method switching tool is properly installed
-2. Correct commands are configured in plugin settings
-3. The command-line tool works properly in terminal
+## 开发与验收
 
+使用 Node.js 22 和系统的 `zip`。入口源码在 `src/main.js`。构建会把 json-logic-js 和它的许可证打入 `main.js`，CodeMirror 使用 Obsidian 提供的版本。
 
-Q: How to know the IME name?
-A: 
+```sh
+npm ci
+npm test
+npm run package
+```
 
-1. Install macism first
-2. Use `macism` in any terminal app
+安装目录和 ZIP 位于 `dist/`。在 Mac 上运行 `npm run test:editor` 可在隐藏的 Obsidian 测试库中复验组词事件、英文片段、Tab 和连续公式。末尾可传入 LaTeX Suite 发布 ZIP，以覆盖两款插件同开。在装有 Obsidian、苹果简体拼音、macism 和命令行开发工具的 Mac 上，以下命令用临时库测试实际按键。运行时请留出键盘，终端需有发送键盘事件的辅助功能权限。提供 LaTeX Suite 的发布 ZIP 可同时测试两款插件。也可用 `MACISM_PATH` 指定工具路径。
 
+```sh
+npm run test:mac
+npm run test:mac -- /path/to/obsidian-latex-suite.zip
+```
 
-## Contributing
+1.0.6 升级保留三项原设置。早期试用版升级时，独立的英文片段会补到原公式组中。自定义的纯英文阈值继续生效，旧出厂值 100 采用本版的全库默认范围。
 
-Issues and Pull Requests are welcome to help improve this plugin.
+本版的安装、升级和真机记录见[验收报告](docs/adaptive-ime-acceptance.md)。[开发与验收例子](docs/adaptive-ime-implementation.md)
 
-## License
+![原版公式区域切换演示](ime_switch_demo.gif)
 
-MIT License
+本项目沿用 [MIT 许可证](LICENSE)。

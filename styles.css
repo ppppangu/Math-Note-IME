@@ -1,0 +1,76 @@
+.ime-heading,
+.ime-tree-row,
+.ime-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+}
+.ime-heading {
+  justify-content: space-between;
+  margin: 1.4em 0 0.5em;
+}
+.ime-heading h2 {
+  margin: 0;
+}
+.ime-section {
+  border-top: 1px solid var(--background-modifier-border);
+  padding: 0.4em 0;
+}
+.ime-tree-row {
+  min-height: 2.4em;
+  flex-wrap: wrap;
+}
+.ime-tree-row > strong,
+.ime-title {
+  flex: 1;
+  min-width: 6em;
+}
+.ime-title small {
+  display: block;
+  color: var(--text-muted);
+  font-size: var(--font-smallest);
+  overflow-wrap: anywhere;
+}
+.ime-group {
+  margin-inline-start: 0.8em;
+}
+.ime-rule {
+  margin: 0.2em 0 0.3em 1.9em;
+}
+.ime-controls {
+  flex-wrap: wrap;
+}
+.ime-options,
+.ime-rule-modal details,
+.ime-result {
+  margin: 1em 0;
+}
+.ime-settings summary,
+.ime-rule-modal summary {
+  cursor: pointer;
+}
+.ime-rule-modal {
+  width: min(48em, 94vw);
+}
+.ime-condition {
+  margin: 0.5em 0 0.5em 0.3em;
+  padding-inline-start: 0.6em;
+  border-inline-start: 2px solid var(--background-modifier-border);
+}
+.ime-condition input {
+  min-width: 5em;
+  flex: 1;
+}
+.ime-json {
+  width: 100%;
+  min-height: 19em;
+  font-family: var(--font-monospace);
+}
+.ime-error {
+  color: var(--text-error);
+}
+.ime-result {
+  white-space: pre-wrap;
+  padding: 0.8em;
+  background: var(--background-secondary);
+}
