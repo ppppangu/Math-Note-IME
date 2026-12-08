@@ -1,12 +1,16 @@
-# IMSwitch in Math Block for Obsidian
+# Math Note IME
 
 在 Markdown 正文用中文拼音打 `mk`，按一次回车，接着打 `x`，得到 `$x$`。选“门口”会保留汉字。在空段落打 `dm` 并回车可进入块公式。英文直接输入沿用 LaTeX Suite 的片段行为，`mk` 和 `dm` 默认开启，打完第二个字母就展开。
 
 ## 安装与试用
 
-1. 将试用 ZIP 解压到仓库的 `.obsidian/plugins/`。安装路径应为 `.obsidian/plugins/imswitch-mathblock/main.js`。从 1.0.6 升级时覆盖插件文件，保留自己的 `data.json`。
-2. 打开或重启 Obsidian，在「设置 → 第三方插件」启用 **IMSwitch in Math Block**。Mac 上需安装 macism。「输入法切换工具路径」填其可执行文件的路径，可用 `command -v macism` 查询。[macism](https://github.com/laishulu/macism)
-3. 苹果简体拼音用户可把「正文输入法」设为 `com.apple.inputmethod.SCIM.ITABC`，英文使用 `com.apple.keylayout.ABC`。选中输入源后在终端运行 `macism` 可查看实际 ID。
+Math Note IME 由 ppppangu 维护，在 macOS 桌面版 Obsidian 上运行。本次独立版以 Obsidian 1.15.1 为支持起点。
+
+1. 安装 [macism](https://github.com/laishulu/macism)，在终端运行 `command -v macism` 确认路径。插件在编辑器内判断上屏文字，查询输入源时无参数调用 macism，切换时传入目标输入源 ID。
+2. 将独立版 ZIP 解压到库的 `.obsidian/plugins/`。入口路径应为 `.obsidian/plugins/math-note-ime/main.js`，在「设置 → 第三方插件」中启用 **Math Note IME**。
+3. 使用苹果简体拼音时，将「正文输入法」设为 `com.apple.inputmethod.SCIM.ITABC`，英文设为 `com.apple.keylayout.ABC`。选择输入源后运行 `macism` 可以查询本机的实际 ID。
+
+**从 IMSwitch in Math Block 切换。** 如果本库启用了 `imswitch-mathblock`，先停用它，让一款插件负责系统切换。要沿用旧设置，可在首次启用新插件前备份 `.obsidian/plugins/imswitch-mathblock/data.json`，再复制一份到 `.obsidian/plugins/math-note-ime/data.json`。Math Note IME 会读取原来的三个设置和兼容试用版保存的规则树。全新安装从 11 条全开的预设开始。
 
 | 操作 | 笔记原文 |
 | --- | --- |
@@ -60,9 +64,9 @@ npm run test:mac
 npm run test:mac -- /path/to/obsidian-latex-suite.zip
 ```
 
-1.0.6 升级保留三项原设置。早期试用版升级时，独立的英文片段会补到原公式组中。自定义的纯英文阈值继续生效，旧出厂值 100 采用本版的全库默认范围。
+从 1.0.6 复制的设置会保留两个输入源与工具路径。早期试用版的英文片段会补到原公式组中，自定义规则、勾选与顺序继续保留。
 
-本版的安装、升级和真机记录见[验收报告](docs/adaptive-ime-acceptance.md)。[开发与验收例子](docs/adaptive-ime-implementation.md)
+安装、迁移、默认规则及实测结果见[验收记录](docs/adaptive-ime-acceptance.md)。社区目录的登记、原作者授权和发布操作见[独立上架方案](docs/community-marketplace.md)。
 
 ![原版公式区域切换演示](ime_switch_demo.gif)
 
@@ -70,4 +74,6 @@ npm run test:mac -- /path/to/obsidian-latex-suite.zip
 
 ## 项目来源
 
-本项目基于 cailurus（XXM）的 Obsidian 插件 **IMSwitch in Math Block** 改编。原作采用 MIT 许可证，原版权声明保存在本仓库的 `LICENSE` 中。[原项目](https://github.com/cailurus/imswitch_mathblock_obsidian) · [原项目许可证](https://github.com/cailurus/imswitch_mathblock_obsidian/blob/main/LICENSE)
+中英混排规则的设计参考了 OrangeX4 的 Smart IME，英文公式片段及 Tab 行为参考了 artisticat1 的 LaTeX Suite。[Smart IME](https://github.com/OrangeX4/vscode-smart-ime) · [LaTeX Suite](https://github.com/artisticat1/obsidian-latex-suite)
+
+**Math Note IME** 基于 cailurus 维护、原 manifest 署名 XXM 的 Obsidian 插件 **IMSwitch in Math Block** 改编。原作采用 MIT 许可证，原版权声明保存在本仓库的 `LICENSE` 中。[原项目](https://github.com/cailurus/imswitch_mathblock_obsidian) · [原项目许可证](https://github.com/cailurus/imswitch_mathblock_obsidian/blob/main/LICENSE)

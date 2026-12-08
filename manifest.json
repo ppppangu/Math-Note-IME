@@ -1,11 +1,10 @@
 {
-  "id": "imswitch-mathblock",
-  "name": "IMSwitch in Math Block",
+  "id": "math-note-ime",
+  "name": "Math Note IME",
   "version": "1.1.4",
-  "minAppVersion": "0.15.0",
-  "description": "按拼音回车提交、光标区域和中英混排规则切换输入法。",
-  "author": "XXM",
-  "authorUrl": "https://xxm.plus",
-  "isDesktopOnly": true,
-  "settings": true
+  "minAppVersion": "1.15.1",
+  "description": "Expand Pinyin math shortcuts and switch between Chinese and English input sources while writing bilingual notes.",
+  "author": "ppppangu",
+  "authorUrl": "https://github.com/ppppangu",
+  "isDesktopOnly": true
 }
