@@ -2624,6 +2624,7 @@ module.exports = class AdaptiveIME extends Plugin {
 MIT License
 
 Copyright (c) 2025 More Z.
+Copyright (c) 2026 ppppangu
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
