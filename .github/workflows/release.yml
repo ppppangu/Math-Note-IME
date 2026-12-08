@@ -39,7 +39,7 @@ jobs:
         run: |
           npm ci
           npm test
-          npm run package
+          npm run build
           git diff --exit-code -- main.js
 
       - name: Attest release files
@@ -49,7 +49,6 @@ jobs:
             main.js
             manifest.json
             styles.css
-            dist/*.zip
           create-storage-record: false
 
       - name: Create or update the draft release
@@ -65,4 +64,4 @@ jobs:
           else
             gh release create "$tag" --verify-tag --draft --title "Math Note IME $tag" --generate-notes
           fi
-          gh release upload "$tag" main.js manifest.json styles.css "dist/math-note-ime-$tag.zip" --clobber
+          gh release upload "$tag" main.js manifest.json styles.css --clobber
