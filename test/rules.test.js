@@ -33,13 +33,21 @@ test("首次安装全部默认值和所有预设的 JSON 均有效", () => {
   assert.equal(s.options.englishLimit, 100);
   assert.equal(s.options.showSource, false);
   assert.equal(s.tree.custom.groups.length, 0);
+  assert.equal(s.tree.builtin.enabled, true);
   assert.ok(s.tree.builtin.groups.every((g) => g.enabled));
   const all = s.tree.builtin.groups.flatMap((g) => g.rules);
-  assert.deepEqual(
-    all.filter((r) => !r.enabled).map((r) => r.id),
-    ["dm", "double"],
-  );
+  assert.equal(all.length, 11);
+  assert.ok(all.every((r) => r.enabled));
   for (const r of all) assert.equal(validateRule(r.spec), r.spec);
+});
+test("升级保留 1.1.3 已保存的中文块公式和英文双空格开关", () => {
+  const saved = defaults();
+  for (const g of saved.tree.builtin.groups)
+    for (const r of g.rules) if (r.id === "dm" || r.id === "double") r.enabled = false;
+  const updated = loadSettings(saved);
+  assert.deepEqual(updated.tree, saved.tree);
+  assert.equal(choose(updated, "imeCommit", commit("dm")), undefined);
+  assert.equal(choose(updated, "textInput", { before: "设 x ", linePrefix: "设 x  ", text: " ", ime: "en" }), undefined);
 });
 test("1.0.6 的两个输入源与含空格的工具路径原样升级，旧 changed 不写入", () => {
   const old = {
@@ -52,6 +60,7 @@ test("1.0.6 的两个输入源与含空格的工具路径原样升级，旧 chan
   for (const k of Object.keys(old).slice(0, 3)) assert.equal(s[k], old[k]);
   assert.equal(s.changed, undefined);
   assert.equal(s.tree.builtin.groups.length, 3);
+  assert.ok(s.tree.builtin.groups.flatMap((g) => g.rules).every((r) => r.enabled));
   assert.deepEqual(loadSettings(JSON.parse(JSON.stringify(s))), s);
 });
 test("父级只暂停，改词、勾选和排序跨保存仍保留", () => {
@@ -59,6 +68,7 @@ test("父级只暂停，改词、勾选和排序跨保存仍保留", () => {
     b = s.tree.builtin,
     g = b.groups[0];
   g.rules[0].spec = formulaSpec("inl");
+  g.rules.find((r) => r.id === "dm").enabled = false;
   g.enabled = false;
   assert.equal(choose(s, "imeCommit", commit("inl")), undefined);
   g.enabled = true;
@@ -138,9 +148,8 @@ test("英文、空格选词、未知提交键及非正文不展开", () => {
     assert.equal(choose(s, "imeCommit", commit("mk", change)), undefined);
   }
 });
-test("块公式打开后仅限词边界与右侧空白，保留段落和任务前文", () => {
+test("默认开启的块公式仅限词边界与右侧空白，保留段落和任务前文", () => {
   const s = defaults();
-  s.tree.builtin.groups[0].rules[1].enabled = true;
   for (const before of ["", "- [ ] ", "- [x] 证明：", "正文 "])
     assert.equal(choose(s, "imeCommit", commit("dm", { before, after: " \t" })), "dm");
   for (const bad of [{ before: "adm" }, { before: "foo_" }, { after: "还有文字" }])
@@ -177,7 +186,6 @@ test("按 Unicode 汉字、字符检测间隔和直接打空格分别判断", ()
 });
 test("双空格须英文、同一行已有汉字、前一字符是 Latin-1", () => {
   const s = defaults();
-  s.tree.builtin.groups[2].rules[2].enabled = true;
   const sample = { before: "设 é ", linePrefix: "设 é  ", text: " ", ime: "en" };
   assert.equal(choose(s, "textInput", sample), "double");
   for (const change of [

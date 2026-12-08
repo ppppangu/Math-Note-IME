@@ -217,7 +217,7 @@ function defaults() {
         groups: [
           group("formula", "公式快捷输入", [
             rule("mk", "中文行内公式", formulaSpec()),
-            rule("dm", "中文块公式", formulaSpec("dm", true), false),
+            rule("dm", "中文块公式", formulaSpec("dm", true)),
             ...englishPresets(),
           ]),
           group("position", "按光标位置切换", [
@@ -237,23 +237,18 @@ function defaults() {
               when: { and: [eq("region", "prose"), eq("hanSpace", true)] },
               then: ["switchToEnglish"],
             }),
-            rule(
-              "double",
-              "英文后双空格",
-              {
-                on: "textInput",
-                when: {
-                  and: [
-                    eq("region", "prose"),
-                    eq("ime", "en"),
-                    eq("latinDoubleSpace", true),
-                    eq("lineHasHan", true),
-                  ],
-                },
-                then: ["collapseSpace", "switchToChinese"],
+            rule("double", "英文后双空格", {
+              on: "textInput",
+              when: {
+                and: [
+                  eq("region", "prose"),
+                  eq("ime", "en"),
+                  eq("latinDoubleSpace", true),
+                  eq("lineHasHan", true),
+                ],
               },
-              false,
-            ),
+              then: ["collapseSpace", "switchToChinese"],
+            }),
           ]),
         ],
       },

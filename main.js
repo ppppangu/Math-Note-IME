@@ -589,7 +589,7 @@ var require_rules = __commonJS({
             groups: [
               group("formula", "\u516C\u5F0F\u5FEB\u6377\u8F93\u5165", [
                 rule("mk", "\u4E2D\u6587\u884C\u5185\u516C\u5F0F", formulaSpec()),
-                rule("dm", "\u4E2D\u6587\u5757\u516C\u5F0F", formulaSpec("dm", true), false),
+                rule("dm", "\u4E2D\u6587\u5757\u516C\u5F0F", formulaSpec("dm", true)),
                 ...englishPresets()
               ]),
               group("position", "\u6309\u5149\u6807\u4F4D\u7F6E\u5207\u6362", [
@@ -609,23 +609,18 @@ var require_rules = __commonJS({
                   when: { and: [eq("region", "prose"), eq("hanSpace", true)] },
                   then: ["switchToEnglish"]
                 }),
-                rule(
-                  "double",
-                  "\u82F1\u6587\u540E\u53CC\u7A7A\u683C",
-                  {
-                    on: "textInput",
-                    when: {
-                      and: [
-                        eq("region", "prose"),
-                        eq("ime", "en"),
-                        eq("latinDoubleSpace", true),
-                        eq("lineHasHan", true)
-                      ]
-                    },
-                    then: ["collapseSpace", "switchToChinese"]
+                rule("double", "\u82F1\u6587\u540E\u53CC\u7A7A\u683C", {
+                  on: "textInput",
+                  when: {
+                    and: [
+                      eq("region", "prose"),
+                      eq("ime", "en"),
+                      eq("latinDoubleSpace", true),
+                      eq("lineHasHan", true)
+                    ]
                   },
-                  false
-                )
+                  then: ["collapseSpace", "switchToChinese"]
+                })
               ])
             ]
           }
@@ -2625,7 +2620,30 @@ module.exports = class AdaptiveIME extends Plugin {
     }
   }
 };
-/* Bundled json-logic-js
+/* IMSwitch in Math Block and derivative work
+MIT License
+
+Copyright (c) 2025 More Z.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Bundled json-logic-js
 The MIT License (MIT)
 
 Copyright (c) 2015 Jeremy Wadhams

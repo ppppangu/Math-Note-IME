@@ -185,11 +185,6 @@ export async function checkEditor(inEditor, command, withSuite) {
       };
       // The two native spaces must be typed in the same note. A candidate
       // selection with Space must not count as the first direct space.
-      await inEditor(() => {
-        imeUnderTest.settings.tree.builtin.groups
-          .find((g) => g.id === "mixed")
-          .rules.find((r) => r.id === "double").enabled = true;
-      });
       await note("", 0, zh);
       await composition("she", "设", "Space");
       await expect(label + " 空格选词", "设", 1);

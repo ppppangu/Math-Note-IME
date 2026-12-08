@@ -226,19 +226,22 @@ try {
   await mkdir(join(config, "plugins"), { recursive: true });
   exec("unzip", ["-oq", archive, "-d", join(config, "plugins")]);
   if (latex) exec("unzip", ["-oq", latex, "-d", join(config, "plugins")]);
-  await inEditor(async () => {
+  await inEditor(async (pluginId) => {
     await app.plugins.loadManifests();
-    await app.plugins.enablePlugin("imswitch-mathblock");
-    window.imeUnderTest = app.plugins.plugins["imswitch-mathblock"];
-  });
-  assert.deepEqual(
-    await inEditor(() => imeUnderTest.settings.tree.builtin.groups[0].rules.map((r) => r.enabled)),
-    [true, false, true, true],
+    await app.plugins.enablePlugin(pluginId);
+    window.imeUnderTest = app.plugins.plugins[pluginId];
+  }, id);
+  const initialGroups = await inEditor(() =>
+    imeUnderTest.settings.tree.builtin.groups.map((g) => [g.enabled, g.rules.map((r) => r.enabled)]),
   );
+  assert.deepEqual(initialGroups, [
+    [true, [true, true, true, true]],
+    [true, [true, true, true, true]],
+    [true, [true, true, true]],
+  ]);
   await inEditor(
     (settings) => {
       Object.assign(imeUnderTest.settings, settings);
-      imeUnderTest.settings.tree.builtin.groups[0].rules[1].enabled = true;
     },
     { switchToPrevious: zh, switchToEnglish: en, imeSelectorPath: tool },
   );
@@ -316,9 +319,6 @@ try {
     await verify("重复提交通知", "$$", 1, en);
     await inEditor(() => app.workspace.activeLeaf.view.editor.undo());
     await verify("一次撤销", "mk", 2, en);
-    await inEditor(() => {
-      imeUnderTest.settings.tree.builtin.groups[2].rules[2].enabled = true;
-    });
     for (const [start, expected, source] of [
       ["设 x", "设 x ", zh],
       ["x", "x  ", en],

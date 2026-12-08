@@ -1,6 +1,6 @@
 # IMSwitch in Math Block for Obsidian
 
-在 Markdown 正文用中文拼音打 `mk`，按一次回车，接着打 `x`，得到 `$x$`。选“门口”会保留汉字。中文 `dm` 块公式默认关闭。英文直接输入沿用 LaTeX Suite 的片段行为，`mk` 和 `dm` 默认开启，打完第二个字母就展开。
+在 Markdown 正文用中文拼音打 `mk`，按一次回车，接着打 `x`，得到 `$x$`。选“门口”会保留汉字。在空段落打 `dm` 并回车可进入块公式。英文直接输入沿用 LaTeX Suite 的片段行为，`mk` 和 `dm` 默认开启，打完第二个字母就展开。
 
 ## 安装与试用
 
@@ -11,13 +11,13 @@
 | 操作 | 笔记原文 |
 | --- | --- |
 | 苹果简体拼音下按 `m k Enter x` | `$x$` |
-| 在「规则 → 公式快捷输入」开启「中文块公式」，在空段落按 `d m Enter x` | 三行依次为 `$$`、`x`、`$$` |
+| 在空段落按 `d m Enter x` | 三行依次为 `$$`、`x`、`$$` |
 | 用 `mk` 选“门口”，或用 `dm` 选“代码”“对面” | 选中的中文 |
 | 粘贴 `mk`，再独立按回车 | `mk` 后正常换行 |
 
 英文输入无需回车。按 `m k x` 后原文是 `${}x{}$`，两侧的空花括号来自 LaTeX Suite 的模板。按 Tab 到公式外。空段落按 `d m x` 得到相同的三行块公式，Tab 到下一行。两款插件同开时优先沿用 LaTeX Suite 已展开的模板和光标。[LaTeX Suite 1.14.6 的默认片段](https://github.com/artisticat1/obsidian-latex-suite/blob/1.14.6/src/default_snippets.js)
 
-新安装的三个组适用于全库 Markdown 笔记，包括长英文笔记。要缩小范围，点「公式快捷输入」组的铅笔，在「适用范围」填写文件夹、笔记或标签。中文回车和英文直输各有独立的开关和触发词。LaTeX Suite 自己配置的片段由它的设置管理。
+新安装时，3 个预定义组的 11 条规则全部开启，适用于全库 Markdown 笔记，包括长英文笔记。已有规则树的库升级时保留各组和单条规则的勾选。要缩小范围，点「公式快捷输入」组的铅笔，在「适用范围」填写文件夹、笔记或标签。中文回车和英文直输各有独立的开关和触发词。LaTeX Suite 自己配置的片段由它的设置管理。
 
 公式中的 Tab 优先执行 LaTeX Suite 已配置的片段、占位符和矩阵快捷键。例如在公式中键入 `par` 后按 Tab，默认片段会展开分式并选中 `y`，再按 Tab 会选中 `x`，Shift+Tab 可以返回。单独启用本插件也能用 Tab 跳过右括号和公式边界。块公式下方已有正文时，光标进入下一行。普通正文保留 Obsidian 的 Tab 缩进行为。[LaTeX Suite 默认键位](https://github.com/artisticat1/obsidian-latex-suite/blob/1.14.6/src/latex_suite.ts)
 
@@ -41,7 +41,7 @@
 
 ### 试中英文空格
 
-在正文先用拼音选出“设”，再手打一个半角空格，接着输入 `x`。此时应是 ABC。开启「中英混排 → 英文后双空格」后，连打两个半角空格，应得到 `设 x ` 并回到中文。这个手势要求两个空格连续输入、空格前是 Latin-1 字符、当前行左侧已有汉字。纯英文行保留两格。可在「更多选项」开启状态栏的中／英提示。
+在正文先用拼音选出“设”，再手打一个半角空格，接着输入 `x`。此时应是 ABC。连打两个半角空格，应得到 `设 x ` 并回到中文。这个手势要求两个空格连续输入、空格前是 Latin-1 字符、当前行左侧已有汉字。纯英文行保留两格。可在「更多选项」开启状态栏的中／英提示。
 
 ## 开发与验收
 
@@ -67,3 +67,7 @@ npm run test:mac -- /path/to/obsidian-latex-suite.zip
 ![原版公式区域切换演示](ime_switch_demo.gif)
 
 本项目沿用 [MIT 许可证](LICENSE)。
+
+## 项目来源
+
+本项目基于 cailurus（XXM）的 Obsidian 插件 **IMSwitch in Math Block** 改编。原作采用 MIT 许可证，原版权声明保存在本仓库的 `LICENSE` 中。[原项目](https://github.com/cailurus/imswitch_mathblock_obsidian) · [原项目许可证](https://github.com/cailurus/imswitch_mathblock_obsidian/blob/main/LICENSE)
