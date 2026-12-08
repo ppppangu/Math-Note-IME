@@ -4,7 +4,7 @@ import { checkEditor } from "./editor-cases.mjs";
 import { checkRepeatedShortcuts } from "./repeated-shortcuts.mjs";
 import { execFileSync, spawn } from "node:child_process";
 import { once } from "node:events";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { realpathSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -248,6 +248,33 @@ try {
   if (editorOnly) {
     await inEditor(() => require("electron").remote.getCurrentWindow().hide());
     await checkEditor(inEditor, command, !!latex);
+    // Exercise the documented manual migration inside this temporary vault.
+    const previous = await inEditor(() => imeUnderTest.settings);
+    previous.imeSelectorPath = join(tmp, "test-input-source");
+    await writeFile(previous.imeSelectorPath, "#!/bin/sh\nprintf '%s\\n' com.apple.keylayout.ABC\n", {
+      mode: 0o755,
+    });
+    previous.tree.builtin.groups.find((g) => g.id === "mixed").rules.find((r) => r.id === "double").enabled =
+      false;
+    const course = structuredClone(previous.tree.builtin.groups.find((g) => g.id === "formula"));
+    course.id = "math-course";
+    course.name = "数学课";
+    course.scope.folders = ["课程/数学"];
+    previous.tree.custom.groups.push(course);
+    const legacy = join(config, "plugins", "imswitch-mathblock");
+    const legacyFile = join(legacy, "data.json");
+    await mkdir(legacy, { recursive: true });
+    const original = JSON.stringify(previous, null, 2);
+    await writeFile(legacyFile, original);
+    await inEditor((pluginId) => app.plugins.disablePlugin(pluginId), id);
+    await copyFile(legacyFile, join(config, "plugins", id, "data.json"));
+    const restored = await inEditor(async (pluginId) => {
+      await app.plugins.enablePlugin(pluginId);
+      return app.plugins.plugins[pluginId].settings;
+    }, id);
+    assert.deepEqual(restored, previous);
+    assert.equal(await readFile(legacyFile, "utf8"), original);
+    console.log("独立 ID 导入旧配置通过，原文件逐字节一致");
   } else {
     const press = (...codes) => exec(keys, [String(child.pid), ...codes.map(String)]);
     await inEditor(() => {

@@ -6,6 +6,8 @@
 
 2026-12-08 在 macOS 26.7.3 和 Obsidian 1.15.1 上运行 `npm ci`、`npm test`、`npm run package`。68 项单元测试通过。独立候选包为 `math-note-ime-1.1.4.zip`，已按新 ID 在临时库加载；提供 LaTeX Suite 1.14.6 运行 `npm run test:editor`，146 项编辑器检查通过。测试直接检查刚加载的 11 个开关，随后使用真实编辑器回放输入事件，记录切换请求。
 
+另在同一临时库停用独立版，将含自定义规则组、文件夹范围和已禁用双空格的旧 `imswitch-mathblock/data.json` 复制到 `math-note-ime/data.json`。重新加载后逐项比较配置通过，旧文件逐字节一致。
+
 ## 1.1.3 · 历史验收
 
 2026-12-08，在 Apple Silicon Mac 上测试。系统为 macOS 26.7.3，Obsidian 1.15.1，Electron 43.8.9，macism 3.1.1，LaTeX Suite 1.14.6，Node.js 22.23.1。开发分支 `feature/adaptive-ime-rules` 的基点是 `docs/adaptive-ime-rules` 的 `2b0f98a`。
